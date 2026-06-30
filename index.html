@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Selectors and Events</title>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .interactive-box {
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid #333;
+            background-color: #f9f9f9;
+            width: fit-content;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .highlight {
+            background-color: #ffeb3b !important;
+            color: #000;
+            font-weight: bold;
+        }
+        #click-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Using jQuery Selectors and Events</h1>
+
+    <button id="click-btn">Click Me!</button>
+
+    <p class="interactive-box hover-target">
+        Hover your mouse over this paragraph to see a style change.
+    </p>
+
+    <div id="dblclick-box" class="interactive-box">
+        Double-click me and I will slide out of view!
+    </div>
+
+    <hr>
+
+    <h2>jQuery Selectors Used:</h2>
+    <dl>
+        <dt><code>#click-btn</code> (ID Selector)</dt>
+        <dd>Selects a single, unique element on the page that has the specific <code>id</code> attribute of "click-btn". It is used here to attach a <code>click</code> event to the button, which modifies its text and inline CSS.</dd>
+
+        <dt><code>.hover-target</code> (Class Selector)</dt>
+        <dd>Selects all elements containing the class "hover-target". It is used here with the <code>hover()</code> method to toggle a custom CSS class (changing the background color) when the mouse enters and leaves the element.</dd>
+
+        <dt><code>#dblclick-box</code> (ID Selector)</dt>
+        <dd>Selects the specific element with the ID "dblclick-box" to attach a double-click (<code>dblclick</code>) event. When triggered, it executes jQuery's <code>slideUp()</code> method to hide the element.</dd>
+    </dl>
+
+    <script>
+        $(document).ready(function() {
+            
+            $('#click-btn').click(function() {
+                $(this).text("Action Complete!");
+                $(this).css({
+                    'background-color': '#0056b3', 
+                    'color': 'white',
+                    'border': 'none'
+                });
+            });
+
+            $('.hover-target').hover(
+                function() {
+                    $(this).addClass('highlight');
+                }, 
+                function() {
+                    $(this).removeClass('highlight');
+                }
+            );
+
+            $('#dblclick-box').dblclick(function() {
+                $(this).slideUp(500); 
+            });
+
+        });
+    </script>
+
+</body>
+</html>
